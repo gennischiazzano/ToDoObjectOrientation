@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>JAVA</ID>
+  <OriginalElement>/Users/genni/Desktop/ToDo - Object Orientation</OriginalElement>
+  <nodes>
+    <node x="181.15881816906335" y="1624.2608668980545">DAO.LoginDAOInterface</node>
+    <node x="1250.1869084068978" y="2978.335759536753">GUI.FinestraLogin</node>
+    <node x="1197.2980753448537" y="1394.4544481262624">Model.Bacheca</node>
+    <node x="1549.9399441300131" y="2983.6024488688263">database.DatabaseManager</node>
+    <node x="936.4928594846335" y="2143.840423490396">implementazionePostgresDAO.ToDoPostgresDAO</node>
+    <node x="-52.85655576268903" y="2466.022054979391">implementazionePostgresDAO.RegisterPostgresDAO</node>
+    <node x="1171.6829614689243" y="3308.67047730594">Model.Main</node>
+    <node x="-117.9303459245672" y="1965.4140519508244">DAO.RegisterDAOInterface</node>
+    <node x="1149.3884350069388" y="1930.9373098226172">Model.Utente</node>
+    <node x="1518.2214998209406" y="2630.5103404965967">Model.Bacheca_Titolo</node>
+    <node x="2319.995768403086" y="681.4744703198363">Model.Create</node>
+    <node x="1244.10868945112" y="2414.198022755803">GUI.FinestraRegister</node>
+    <node x="2092.479354442298" y="-13.209236202138953">Model.Stato_ToDo</node>
+    <node x="1582.176025519812" y="351.08134886038044">Model.ToDo</node>
+    <node x="1817.0086110101354" y="165.98729299176475">Model.Operazione</node>
+    <node x="1927.1632194915028" y="1191.363286164013">GUI.FinestraModificaAttivita</node>
+    <node x="288.1504144264503" y="2827.4234934296865">controller.Controller</node>
+    <node x="1393.9957691598893" y="1961.434861407875">GUI.FinestraProfilo</node>
+    <node x="2314.459112598244" y="1582.829555450041">GUI.FinestraMostraCondivisi</node>
+    <node x="2298.027556843928" y="1977.952657052194">Model.Modificate</node>
+    <node x="2207.6597963359154" y="1103.2164312361163">Model.Eliminate</node>
+    <node x="1994.1502687073985" y="2344.9067098146948">GUI.SchermataPrincipale</node>
+    <node x="799.8279128111516" y="1548.276567031919">DAO.ToDoDAOInterface</node>
+    <node x="2014.7631662893277" y="1913.6874620377753">GUI.FinestraMostraAttivita</node>
+    <node x="1650.8934633781103" y="1193.8984236496442">GUI.FinestraCreaAttivita</node>
+    <node x="289.33249227816634" y="2462.0288744827462">implementazionePostgresDAO.LoginPostgresDAO</node>
+    <node x="459.239734369331" y="1915.5685062531168">DAO.BachecaDAOInterface</node>
+    <node x="656.7284145579412" y="2417.806779545815">implementazionePostgresDAO.BachecaPostgresDAO</node>
+    <node x="1616.187801780419" y="1916.128056719408">GUI.FinestraCreaBacheca</node>
+  </nodes>
+  <notes />
+  <edges>
+    <edge source="Model.Modificate" target="Model.Operazione" relationship="GENERALIZATION">
+      <point x="66.00044315607192" y="3.4294780607524444E-4" />
+      <point x="2569.959" y="1991.953" />
+      <point x="2569.959" y="658.5" />
+      <point x="2131.0" y="658.5" />
+      <point x="2131.0" y="223.487" />
+      <point x="107.50038898986463" y="-2.929917647520597E-4" />
+    </edge>
+    <edge source="GUI.FinestraProfilo" target="GUI.FinestraLogin" relationship="CREATE">
+      <point x="2.3084011081664357E-4" y="14.00013859212504" />
+      <point x="1474.996" y="2396.698" />
+      <point x="1188.0" y="2396.698" />
+      <point x="1188.0" y="3045.836" />
+      <point x="-119.49990840689793" y="2.4046324688242748E-4" />
+    </edge>
+    <edge source="controller.Controller" target="implementazionePostgresDAO.ToDoPostgresDAO" relationship="CREATE">
+      <point x="186.5" y="15.0" />
+      <point x="1080.4928594846335" y="3079.9234934296865" />
+      <point x="0.0" y="103.5" />
+    </edge>
+    <edge source="GUI.FinestraLogin" target="GUI.SchermataPrincipale" relationship="CREATE">
+      <point x="8.921781044222143" y="-67.5" />
+      <point x="1378.60868945112" y="2594.306779545815" />
+      <point x="-127.0" y="119.90006973112031" />
+    </edge>
+    <edge source="GUI.FinestraModificaAttivita" target="Model.ToDo" relationship="TO_ONE">
+      <point x="-2.1949150277578156E-4" y="-103.500286164013" />
+      <point x="2063.163" y="1166.0" />
+      <point x="1772.5" y="1166.0" />
+      <point x="23.3239744801881" y="381.49965113961946" />
+    </edge>
+    <edge source="GUI.FinestraModificaAttivita" target="GUI.FinestraMostraAttivita" relationship="TO_ONE">
+      <point x="63.09994679782494" y="103.5" />
+      <point x="0.0" y="-69.5" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="GUI.FinestraMostraAttivita" relationship="CREATE">
+      <point x="5.112897581929246" y="-129.5" />
+      <point x="0.0" y="69.5" />
+    </edge>
+    <edge source="controller.Controller" target="implementazionePostgresDAO.LoginPostgresDAO" relationship="CREATE">
+      <point x="-35.81792214828397" y="-237.5" />
+      <point x="0.0" y="31.5" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="Model.Utente" relationship="TO_ONE">
+      <point x="-127.0" y="30.0" />
+      <point x="1540.7214998209406" y="2504.4067098146948" />
+      <point x="1540.7214998209406" y="2006.934861407875" />
+      <point x="91.5" y="6.497551585257725" />
+    </edge>
+    <edge source="controller.Controller" target="DAO.LoginDAOInterface" relationship="TO_ONE">
+      <point x="-186.5" y="-30.0" />
+      <point x="270.6504144264503" y="3034.9234934296865" />
+      <point x="-60.00840374261304" y="31.5" />
+    </edge>
+    <edge source="GUI.FinestraCreaAttivita" target="Model.ToDo" relationship="CREATE">
+      <point x="-108.00046337811023" y="-4.2364964428998064E-4" />
+      <point x="1587.0" y="1285.398" />
+      <point x="1587.0" y="1173.863" />
+      <point x="1749.176" y="1173.863" />
+      <point x="-2.551981197029818E-5" y="381.49965113961946" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="GUI.FinestraCreaBacheca" relationship="CREATE">
+      <point x="-127.0" y="15.0" />
+      <point x="1751.7214998209406" y="2489.4067098146948" />
+      <point x="-32.966301959478415" y="67.5" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="Model.Eliminate" relationship="CREATE">
+      <point x="126.99973129260161" y="2.901853054027015E-4" />
+      <point x="2274.0" y="2474.407" />
+      <point x="2274.0" y="1893.0" />
+      <point x="2230.263" y="1893.0" />
+      <point x="-37.3967963359155" y="13.999568763883644" />
+    </edge>
+    <edge source="implementazionePostgresDAO.ToDoPostgresDAO" target="DAO.ToDoDAOInterface" relationship="REALIZATION">
+      <point x="-0.16494667348183611" y="-103.5" />
+      <point x="136.5000000000001" y="103.5" />
+    </edge>
+    <edge source="GUI.FinestraCreaBacheca" target="GUI.SchermataPrincipale" relationship="TO_ONE">
+      <point x="6.7521423495941235" y="67.5" />
+      <point x="1791.4399441300131" y="2474.4067098146948" />
+      <point x="-127.0" y="0.0" />
+    </edge>
+    <edge source="Model.ToDo" target="Model.Stato_ToDo" relationship="TO_ONE">
+      <point x="14.99997448018803" y="-381.5" />
+      <point x="1764.176" y="56.29076379786105" />
+      <point x="-109.5" y="0.0" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="GUI.FinestraCreaAttivita" relationship="CREATE">
+      <point x="-123.88710241807075" y="-129.5" />
+      <point x="1997.2631662893277" y="1790.329555450041" />
+      <point x="1758.8934633781103" y="1790.329555450041" />
+      <point x="0.0" y="91.5" />
+    </edge>
+    <edge source="Model.Bacheca" target="Model.Operazione" relationship="TO_MANY">
+      <point x="-7.534485371252231E-5" y="-237.50044812626243" />
+      <point x="1374.298" y="317.0" />
+      <point x="1924.509" y="317.0" />
+      <point x="3.889898646320944E-4" y="57.499707008235276" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="GUI.FinestraProfilo" relationship="CREATE">
+      <point x="-127.0" y="45.0" />
+      <point x="1525.7214998209406" y="2519.4067098146948" />
+      <point x="50.72573066105133" y="14.0" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="GUI.FinestraMostraCondivisi" relationship="CREATE">
+      <point x="127.0" y="15.000290185305403" />
+      <point x="2584.959" y="2489.407" />
+      <point x="2584.959" y="1640.329555450041" />
+      <point x="119.0" y="0.0" />
+    </edge>
+    <edge source="Model.Create" target="Model.Operazione" relationship="GENERALIZATION">
+      <point x="-50.99976840308591" y="-4.7031983626766305E-4" />
+      <point x="2131.0" y="695.474" />
+      <point x="2131.0" y="223.487" />
+      <point x="107.50038898986463" y="-2.929917647520597E-4" />
+    </edge>
+    <edge source="controller.Controller" target="DAO.BachecaDAOInterface" relationship="TO_ONE">
+      <point x="149.57758557354964" y="-237.5" />
+      <point x="-34.511734369331066" y="79.49999999999977" />
+    </edge>
+    <edge source="implementazionePostgresDAO.RegisterPostgresDAO" target="DAO.RegisterDAOInterface" relationship="REALIZATION">
+      <point x="-65.07379016187818" y="-31.5" />
+      <point x="0.0" y="31.500000000000227" />
+    </edge>
+    <edge source="GUI.FinestraRegister" target="GUI.FinestraLogin" relationship="CREATE">
+      <point x="-119.49968945112005" y="-2.2755803001928143E-5" />
+      <point x="1188.0" y="2481.698" />
+      <point x="1188.0" y="3045.836" />
+      <point x="-119.49990840689793" y="2.4046324688242748E-4" />
+    </edge>
+    <edge source="GUI.FinestraLogin" target="GUI.FinestraRegister" relationship="CREATE">
+      <point x="-6.0782189557778565" y="-67.5" />
+      <point x="0.0" y="67.5" />
+    </edge>
+    <edge source="Model.Eliminate" target="Model.Operazione" relationship="GENERALIZATION">
+      <point x="-59.99979633591556" y="-4.3123611635564885E-4" />
+      <point x="2131.0" y="1117.216" />
+      <point x="2131.0" y="223.487" />
+      <point x="107.50038898986463" y="-2.929917647520597E-4" />
+    </edge>
+    <edge source="GUI.FinestraMostraAttivita" target="GUI.FinestraModificaAttivita" relationship="CREATE">
+      <point x="15.0" y="-69.5" />
+      <point x="78.09994679782494" y="103.5" />
+    </edge>
+    <edge source="controller.Controller" target="DAO.ToDoDAOInterface" relationship="TO_ONE">
+      <point x="-186.5" y="30.0" />
+      <point x="-135.4303459245672" y="3094.9234934296865" />
+      <point x="-135.4303459245672" y="1606.7608668980545" />
+      <point x="-144.0" y="-45.015700133864584" />
+    </edge>
+    <edge source="controller.Controller" target="implementazionePostgresDAO.RegisterPostgresDAO" relationship="CREATE">
+      <point x="-186.5" y="-15.0" />
+      <point x="88.14344423731097" y="3049.9234934296865" />
+      <point x="0.0" y="31.5" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="Model.Modificate" relationship="CREATE">
+      <point x="127.0" y="-14.999709814694597" />
+      <point x="2364.027556843928" y="2459.407" />
+      <point x="0.0" y="14.0" />
+    </edge>
+    <edge source="implementazionePostgresDAO.LoginPostgresDAO" target="DAO.LoginDAOInterface" relationship="REALIZATION">
+      <point x="-108.17367410910299" y="-31.5" />
+      <point x="0.0" y="31.5" />
+    </edge>
+    <edge source="implementazionePostgresDAO.LoginPostgresDAO" target="Model.Utente" relationship="CREATE">
+      <point x="0.0" y="-31.5" />
+      <point x="438.83249227816634" y="1893.0" />
+      <point x="1240.8884350069388" y="1893.0" />
+      <point x="0.0" y="-69.5" />
+    </edge>
+    <edge source="implementazionePostgresDAO.BachecaPostgresDAO" target="DAO.BachecaDAOInterface" relationship="REALIZATION">
+      <point x="-192.0" y="-79.5" />
+      <point x="5.488680188610147" y="79.49999999999977" />
+    </edge>
+    <edge source="GUI.SchermataPrincipale" target="Model.Bacheca" relationship="CREATE">
+      <point x="-127.00026870739839" y="92.29129018530512" />
+      <point x="1300.0" y="2566.698" />
+      <point x="1300.0" y="2604.0" />
+      <point x="639.228" y="2604.0" />
+      <point x="639.228" y="2107.069" />
+      <point x="1374.298" y="2107.069" />
+      <point x="-7.534485371252231E-5" y="237.49955187373757" />
+    </edge>
+    <edge source="GUI.FinestraMostraAttivita" target="Model.Eliminate" relationship="CREATE">
+      <point x="111.49983371067219" y="-4.620377753781213E-4" />
+      <point x="2274.0" y="1983.187" />
+      <point x="2274.0" y="1893.0" />
+      <point x="2230.263" y="1893.0" />
+      <point x="-37.3967963359155" y="13.999568763883644" />
+    </edge>
+    <edge source="implementazionePostgresDAO.ToDoPostgresDAO" target="Model.ToDo" relationship="CREATE">
+      <point x="144.0001405153664" y="-4.2349039586042636E-4" />
+      <point x="1587.0" y="2247.34" />
+      <point x="1587.0" y="1173.863" />
+      <point x="1749.176" y="1173.863" />
+      <point x="-2.551981197029818E-5" y="381.49965113961946" />
+    </edge>
+    <edge source="GUI.FinestraCreaAttivita" target="Model.ToDo" relationship="TO_MANY">
+      <point x="13.606536621889745" y="-91.50042364964429" />
+      <point x="23.3239744801881" y="381.49965113961946" />
+    </edge>
+    <edge source="controller.Controller" target="implementazionePostgresDAO.BachecaPostgresDAO" relationship="CREATE">
+      <point x="186.5" y="0.0" />
+      <point x="871.228" y="3064.9234934296865" />
+      <point x="14.999585442058788" y="79.5" />
+    </edge>
+    <edge source="implementazionePostgresDAO.BachecaPostgresDAO" target="Model.Bacheca" relationship="CREATE">
+      <point x="-4.145579412124789E-4" y="79.50022045418473" />
+      <point x="856.228" y="2604.0" />
+      <point x="639.228" y="2604.0" />
+      <point x="639.228" y="2107.069" />
+      <point x="1374.298" y="2107.069" />
+      <point x="-7.534485371252231E-5" y="237.49955187373757" />
+    </edge>
+    <edge source="Model.Main" target="GUI.FinestraLogin" relationship="CREATE">
+      <point x="3.0040385310755937" y="-31.500477305939967" />
+      <point x="1257.687" y="3140.102" />
+      <point x="1188.0" y="3140.102" />
+      <point x="1188.0" y="3045.836" />
+      <point x="-119.49990840689793" y="2.4046324688242748E-4" />
+    </edge>
+    <edge source="controller.Controller" target="DAO.RegisterDAOInterface" relationship="TO_ONE">
+      <point x="-186.5" y="15.0" />
+      <point x="-70.35655576268903" y="3079.9234934296865" />
+      <point x="-93.42620983812182" y="31.500000000000227" />
+    </edge>
+    <edge source="Model.ToDo" target="Model.Operazione" relationship="TO_MANY">
+      <point x="-2.551981197029818E-5" y="-381.5003488603804" />
+      <point x="1749.176" y="317.0" />
+      <point x="1924.509" y="317.0" />
+      <point x="3.889898646320944E-4" y="57.499707008235276" />
+    </edge>
+  </edges>
+  <settings layout="Hierarchic Compact" zoom="0.5129252625308743" showDependencies="true" x="1984.7595383731673" y="497.36250211215497" />
+  <SelectedNodes />
+  <Categories>
+    <Category>Fields</Category>
+    <Category>Inner Classes</Category>
+    <Category>Methods</Category>
+  </Categories>
+  <SCOPE>All</SCOPE>
+  <VISIBILITY>private</VISIBILITY>
+</Diagram>
+
