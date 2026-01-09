@@ -1,0 +1,260 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class Bacheca {
+  - tipologia: String
+  - descrizione: String
+  - utenteUsername: String
+  - operazioniSuBacheca: List<Operazione>
+  - id: int
+  - titolo: String
+  + getDescrizione(): String
+  + setOperazioniSuBacheca(List<Operazione>): void
+  + getTipologia(): String
+  + getId(): int
+  + setUtenteUsername(String): void
+  + setTipologia(String): void
+  + getTitolo(): String
+  + getUtenteUsername(): String
+  + setId(int): void
+  + setDescrizione(String): void
+  + setTitolo(String): void
+  + getOperazioniSuBacheca(): List<Operazione>
+}
+interface BachecaDAOInterface << interface >> {
+  + aggiungiBacheca(Bacheca_Titolo, String, String): boolean
+  + modificaDescrizioneBacheca(int, String): boolean
+  + getDescrizioneBacheca(int): String
+  + getBachecheByUtente(String): List<Bacheca>
+  + eliminaBacheca(int): boolean
+}
+class BachecaPostgresDAO {
+  + eliminaBacheca(int): boolean
+  + modificaDescrizioneBacheca(int, String): boolean
+  + getDescrizioneBacheca(int): String
+  + aggiungiBacheca(Bacheca_Titolo, String, String): boolean
+  + getBachecheByUtente(String): List<Bacheca>
+}
+enum Bacheca_Titolo << enumeration >> {
+  + Tempo_Libero: 
+  + Lavoro: 
+  + Università: 
+  + values(): Bacheca_Titolo[]
+  + valueOf(String): Bacheca_Titolo
+}
+class Controller {
+  - bachecaDAO: BachecaDAOInterface
+  - loginDAO: LoginDAOInterface
+  - toDoDAO: ToDoDAOInterface
+  - registerDAO: RegisterDAOInterface
+  + getBacheche(String): List<Bacheca>
+  + registraUtente(String, String): boolean
+  + modificaDescrizioneBacheca(int, String): boolean
+  + creaBacheca(Bacheca_Titolo, String, String): boolean
+  + eliminaBacheca(int): boolean
+  + getToDoByBacheca(int): List<ToDo>
+  + getDescrizioneBacheca(int): String
+  + aggiornaStatoToDo(ToDo, int): boolean
+  + eliminaToDo(ToDo, int): boolean
+  + creaToDo(ToDo, int): boolean
+  + condividiToDo(int, String): boolean
+  + modificaToDo(ToDo, int): boolean
+  + getToDoCondivisi(String): List<ToDo>
+  + login(String, String): Utente
+}
+class Create
+class DatabaseManager {
+  - PASSWORD: String
+  - URL: String
+  - USER: String
+  + getConnection(): Connection
+}
+class Eliminate
+class FinestraCreaAttivita {
+  - scadenzaField: JTextField
+  - urlField: JTextField
+  - descrizioneArea: JTextArea
+  - titoloField: JTextField
+  - bachecaID: int
+  - listaToDo: List<ToDo>
+}
+class FinestraCreaBacheca {
+  - schermataPrincipale: SchermataPrincipale
+  - confermaButton: JButton
+  - titoloComboBox: JComboBox<Bacheca_Titolo>
+  - descrizioneArea: JTextArea
+}
+class FinestraLogin {
+  - passwordField: JPasswordField
+  - textField: JTextField
+  - rememberMe: JCheckBox
+  - loginButton: JButton
+}
+class FinestraModificaAttivita {
+  - titoloField: JTextField
+  - scadenzaField: JTextField
+  - urlField: JTextField
+  - finestraPadre: FinestraMostraAttivita
+  - descrizioneArea: JTextArea
+  - bachecaID: int
+  - todo: ToDo
+}
+class FinestraMostraAttivita {
+  - idBacheca: int
+  - username: String
+  - panel: JPanel
+  + refresh(): void
+}
+class FinestraMostraCondivisi {
+  - username: String
+  - panel: JPanel
+  - caricaToDoCondivisi(): void
+}
+class FinestraProfilo
+class FinestraRegister {
+  - confirmButton: JButton
+  - usernameField: JTextField
+  - passwordField: JPasswordField
+  - backButton: JButton
+}
+interface LoginDAOInterface << interface >> {
+  + verificaCredenziali(String, String): Utente
+}
+class LoginPostgresDAO {
+  + verificaCredenziali(String, String): Utente
+}
+class Main {
+  + main(String[]): void
+}
+class Modificate
+class Operazione {
+  # Stato_Op: boolean
+  + getStato_Op(): boolean
+  + setStato_Op(boolean): void
+}
+interface RegisterDAOInterface << interface >> {
+  + registraUtente(String, String): boolean
+}
+class RegisterPostgresDAO {
+  + registraUtente(String, String): boolean
+}
+class SchermataPrincipale {
+  - pannelloBacheche: JPanel
+  - sidebarVisible: boolean
+  - sidebarPanel: JPanel
+  - listaBachechePanel: JPanel
+  - utente: Utente
+  - pannelloCentrale: JPanel
+  + caricaBacheche(): void
+  + getUtenteUsername(): String
+  + aggiungiBacheca(int, String): void
+}
+enum Stato_ToDo << enumeration >> {
+  + NonCompletato: 
+  + Completato: 
+  + values(): Stato_ToDo[]
+  + valueOf(String): Stato_ToDo
+}
+class ToDo {
+  - id: int
+  - titolo: String
+  - dataScadenza: String
+  - stato: Stato_ToDo
+  - immagine: String
+  - url: String
+  - ordine: int
+  - descrizione: String
+  - bachecaID: int
+  - OperazioneSuToDo: List<Operazione>
+  + getBachecaID(): int
+  + setOperazioniSuToDo(List<Operazione>): void
+  + getStato(): Stato_ToDo
+  + getTitolo(): String
+  + getOrdine(): int
+  + getDataScadenza(): String
+  + getOperazioniSuToDo(): List<Operazione>
+  + setBachecaID(int): void
+  + getId(): int
+  + getImmagine(): String
+  + setId(int): void
+  + setImmagine(String): void
+  + setStato(Stato_ToDo): void
+  + setDataScadenza(String): void
+  + setOrdine(int): void
+  + setTitolo(String): void
+  + getUrl(): String
+  + getDescrizione(): String
+  + setDescrizione(String): void
+  + setUrl(String): void
+}
+interface ToDoDAOInterface << interface >> {
+  + modificaToDo(ToDo, int): boolean
+  + creaToDo(ToDo, int): boolean
+  + aggiornaStatoToDo(ToDo, int): boolean
+  + condividiToDo(int, String): boolean
+  + getToDoCondivisi(String): List<ToDo>
+  + eliminaToDo(ToDo, int): boolean
+  + getToDoByBacheca(int): List<ToDo>
+}
+class ToDoPostgresDAO {
+  + eliminaToDo(ToDo, int): boolean
+  + condividiToDo(int, String): boolean
+  + getToDoCondivisi(String): List<ToDo>
+  + aggiornaStatoToDo(ToDo, int): boolean
+  + creaToDo(ToDo, int): boolean
+  + getToDoByBacheca(int): List<ToDo>
+  + modificaToDo(ToDo, int): boolean
+}
+class Utente {
+  - password: String
+  - username: String
+  + getPassword(): String
+  + getUsername(): String
+}
+
+Bacheca                  "1" *-[#595959,plain]-> "operazioniSuBacheca\n*" Operazione               
+BachecaPostgresDAO        -[#595959,dashed]->  Bacheca                  : "«create»"
+BachecaPostgresDAO        -[#008200,dashed]-^  BachecaDAOInterface      
+Controller               "1" *-[#595959,plain]-> "bachecaDAO\n1" BachecaDAOInterface      
+Controller                -[#595959,dashed]->  BachecaPostgresDAO       : "«create»"
+Controller               "1" *-[#595959,plain]-> "loginDAO\n1" LoginDAOInterface        
+Controller                -[#595959,dashed]->  LoginPostgresDAO         : "«create»"
+Controller               "1" *-[#595959,plain]-> "registerDAO\n1" RegisterDAOInterface     
+Controller                -[#595959,dashed]->  RegisterPostgresDAO      : "«create»"
+Controller               "1" *-[#595959,plain]-> "toDoDAO\n1" ToDoDAOInterface         
+Controller                -[#595959,dashed]->  ToDoPostgresDAO          : "«create»"
+Create                    -[#000082,plain]-^  Operazione               
+Eliminate                 -[#000082,plain]-^  Operazione               
+FinestraCreaAttivita      -[#595959,dashed]->  ToDo                     : "«create»"
+FinestraCreaAttivita     "1" *-[#595959,plain]-> "listaToDo\n*" ToDo                     
+FinestraCreaBacheca      "1" *-[#595959,plain]-> "schermataPrincipale\n1" SchermataPrincipale      
+FinestraLogin             -[#595959,dashed]->  FinestraRegister         : "«create»"
+FinestraLogin             -[#595959,dashed]->  SchermataPrincipale      : "«create»"
+FinestraModificaAttivita "1" *-[#595959,plain]-> "finestraPadre\n1" FinestraMostraAttivita   
+FinestraModificaAttivita "1" *-[#595959,plain]-> "todo\n1" ToDo                     
+FinestraMostraAttivita    -[#595959,dashed]->  Eliminate                : "«create»"
+FinestraMostraAttivita    -[#595959,dashed]->  FinestraModificaAttivita : "«create»"
+FinestraProfilo           -[#595959,dashed]->  FinestraLogin            : "«create»"
+FinestraRegister          -[#595959,dashed]->  FinestraLogin            : "«create»"
+LoginPostgresDAO          -[#008200,dashed]-^  LoginDAOInterface        
+LoginPostgresDAO          -[#595959,dashed]->  Utente                   : "«create»"
+Main                      -[#595959,dashed]->  FinestraLogin            : "«create»"
+Modificate                -[#000082,plain]-^  Operazione               
+RegisterPostgresDAO       -[#008200,dashed]-^  RegisterDAOInterface     
+SchermataPrincipale       -[#595959,dashed]->  Bacheca                  : "«create»"
+SchermataPrincipale       -[#595959,dashed]->  Eliminate                : "«create»"
+SchermataPrincipale       -[#595959,dashed]->  FinestraCreaAttivita     : "«create»"
+SchermataPrincipale       -[#595959,dashed]->  FinestraCreaBacheca      : "«create»"
+SchermataPrincipale       -[#595959,dashed]->  FinestraMostraAttivita   : "«create»"
+SchermataPrincipale       -[#595959,dashed]->  FinestraMostraCondivisi  : "«create»"
+SchermataPrincipale       -[#595959,dashed]->  FinestraProfilo          : "«create»"
+SchermataPrincipale       -[#595959,dashed]->  Modificate               : "«create»"
+SchermataPrincipale      "1" *-[#595959,plain]-> "utente\n1" Utente                   
+ToDo                     "1" *-[#595959,plain]-> "OperazioneSuToDo\n*" Operazione               
+ToDo                     "1" *-[#595959,plain]-> "stato\n1" Stato_ToDo               
+ToDoPostgresDAO           -[#595959,dashed]->  ToDo                     : "«create»"
+ToDoPostgresDAO           -[#008200,dashed]-^  ToDoDAOInterface         
+@enduml
